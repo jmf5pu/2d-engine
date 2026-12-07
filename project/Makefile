@@ -38,4 +38,19 @@ run:
 format:
 	#$(foreach file,$(wildcard src/**/*.h src/**/*.c src/**/*.cpp),clang-format -style=file -i $(file);)
 	find src/ -iname *.h -o -iname *.c -o -iname *.cpp | xargs clang-format -style=file -i
-	
+# Native Linux build. GLAD loads OpenGL through SDL at runtime.
+# Use -fcommon for the existing tentative definitions shared across source files.
+LINUX_FILES = $(subst \,/,$(FILES))
+
+.PHONY: linux linux-build linux-run
+linux: linux-build
+
+linux-build:
+	@command -v pkg-config >/dev/null && pkg-config --exists sdl2 SDL2_mixer || { echo "Linux build requires pkg-config, libsdl2-dev, and libsdl2-mixer-dev." >&2; exit 1; }
+	$(CC_LINUX) -std=gnu17 -fcommon -I../include $(CPPFLAGS) $(LINUX_CFLAGS) $$(pkg-config --cflags sdl2 SDL2_mixer) $(LINUX_FILES) $(LDFLAGS) -o mygame $$(pkg-config --libs sdl2 SDL2_mixer) -lm -ldl
+
+linux-run: linux-build
+	./mygame
+
+CC_LINUX ?= cc
+LINUX_CFLAGS ?= -g

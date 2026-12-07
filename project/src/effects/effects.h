@@ -104,6 +104,7 @@ Animation_Definition *adef_blood_splatter_1;
 Sprite_Sheet sprite_sheet_blood_splatter_2;
 Animation_Definition *adef_blood_splatter_2;
 
+void init_effects(void);
 void init_brass_animation_definitions(void);
 void init_bullet_animation_definitions(void);
 void init_explosion_animation_definitions(void);

@@ -2,6 +2,7 @@
 #include "../player_helpers/player_helpers.h"
 #include "../structs.h"
 #include "enemy_helpers.h"
+#include <stdio.h>
 
 static Hash_Map *enemy_adef_map;
 
