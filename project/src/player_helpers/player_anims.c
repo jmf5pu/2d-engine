@@ -1,5 +1,6 @@
 #include "player_anims.h"
 #include "../engine/hash_map.h"
+#include <stdio.h>
 
 static Hash_Map *player_anim_map;
 

@@ -1,5 +1,6 @@
 #include "../util.h"
 #include "input.h"
+#include <math.h>
 
 /// @brief one time game controller setup, call SDL_Init and enable related
 /// event states so we don't have to call update methods manually. Also

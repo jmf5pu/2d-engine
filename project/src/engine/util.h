@@ -45,7 +45,7 @@
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-inline f32 get_array_sum(f32 *array, int size)
+static inline f32 get_array_sum(f32 *array, int size)
 {
     f32 sum = 0;
     for (int i = 0; i < size; i++) {

@@ -25,6 +25,7 @@
 // game specific headers
 #include "collision_behavior/collision_behavior.h"
 #include "effects/effects.h"
+#include "enemy_helpers/enemy_helpers.h"
 #include "hud/hud.h"
 #include "main_helpers/main_helpers.h"
 #include "map_helpers/map_helpers.h"
@@ -35,7 +36,7 @@
 
 bool should_quit = false;
 
-extern u32 texture_slots[BATCH_SIZE] = {0}; // texture slots array for batch rendering
+u32 texture_slots[BATCH_SIZE] = {0}; // texture slots array for batch rendering
 extern vec4 game_color;
 extern SDL_Window *window;
 

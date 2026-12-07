@@ -216,7 +216,7 @@ void init_interact_bar_adefs(void)
 
 void render_interact_bar_progress(Entity *entity, f32 percentage)
 {
-    const interact_bar_frame_count = 14;
+    const int interact_bar_frame_count = 14;
     f32 frame_column = MAX(floor(percentage * interact_bar_frame_count), 0);
     render_sprite_sheet_frame(&sprite_sheet_interact_bar, window, 0, frame_column, entity->body->aabb.position, 100, false, game_color, texture_slots);
 }

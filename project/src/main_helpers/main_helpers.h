@@ -12,6 +12,7 @@ bool should_destroy_entity(Entity *entity, Map *map);
 bool entity_is_player_interact_bar_or_crosshair(Entity *entity);
 void render_all_non_player_entities_with_animations(SDL_Window *window, u32 texture_slots[BATCH_SIZE], vec4 color);
 void destroy_all_marked_entities(Map *map);
+void update_entity_movements(void);
 void get_xy_components_from_vector(f32 magnitude, f32 angle, vec2 components_result);
 void render_physics_bodies(void);
 bool vec4_is_equal(vec4 first, vec4 second);

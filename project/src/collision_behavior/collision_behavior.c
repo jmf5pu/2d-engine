@@ -7,6 +7,7 @@
 #include "../structs.h"
 #include "../weapon_types/weapon_types.h"
 #include <assert.h>
+#include <stdio.h>
 
 const u8 enemy_mask = COLLISION_LAYER_PLAYER | COLLISION_LAYER_TERRAIN | COLLISION_LAYER_BULLET;
 const u8 player_mask = COLLISION_LAYER_ENEMY | COLLISION_LAYER_TERRAIN | COLLISION_LAYER_PICKUP | COLLISION_LAYER_BUTTON;
